@@ -1,0 +1,42 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { nav, phone, telegram, viber, futureNote } from "../data/site";
+---
+<header class="site-header" data-rec="R-004">
+  <div class="container site-header__inner">
+    <Logo eager class="site-header__logo" />
+    <nav class="site-nav" aria-label="Головне меню">
+      <ul class="site-nav__list">
+        {nav.map((item) => <li><a class="site-nav__link" href={item.href}>{item.label}</a></li>)}
+        <li><FutureLink note={futureNote} class="site-nav__link site-nav__future">Відгуки</FutureLink></li>
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <a class="site-header__phone" href={phone.href}>{phone.display}</a>
+      <a class="btn btn--field btn--compact site-header__cta" href={phone.href}>Записатися</a>
+      <a class="icon-btn site-header__call" href={phone.href} aria-label={`Подзвонити ${phone.display}`}><Icon name="phone" size={22} /></a>
+      <button class="icon-btn site-header__burger" type="button" aria-expanded="false" aria-controls="menu-sheet" data-menu-toggle>
+        <span class="icon-btn__open"><Icon name="menu" size={24} /></span>
+        <span class="icon-btn__close"><Icon name="close" size={24} /></span>
+        <span class="visually-hidden">Меню</span>
+      </button>
+    </div>
+  </div>
+  <div class="menu-sheet" id="menu-sheet" hidden data-menu-sheet>
+    <nav class="container menu-sheet__inner" aria-label="Меню">
+      <ul class="menu-sheet__list">
+        {nav.map((item) => <li><a class="menu-sheet__link" href={item.href}>{item.label}</a></li>)}
+        <li><FutureLink note={futureNote} class="menu-sheet__link menu-sheet__future">Відгуки</FutureLink></li>
+      </ul>
+      <div class="menu-sheet__contact">
+        <a class="menu-sheet__phone" href={phone.href}>{phone.display}</a>
+        <div class="menu-sheet__msg">
+          <a class="btn btn--ghost" href={telegram.href} target="_blank" rel="noopener"><Icon name="telegram" />{telegram.label}</a>
+          <a class="btn btn--ghost" href={viber.href}><Icon name="viber" />{viber.label}</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>

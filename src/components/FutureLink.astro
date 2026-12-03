@@ -1,0 +1,11 @@
+---
+// A future page that is not built yet (menu item, row, footer link): inactive, no href, short note on hover and focus.
+// Never points to the client's current site.
+interface Props { note: string; class?: string; }
+const { note, class: cls } = Astro.props;
+---
+<span class:list={["future-link", cls]} role="link" aria-disabled="true" tabindex="0">
+  <span class="future-link__text"><slot /></span>
+  <span class="future-link__tooltip" aria-hidden="true">{note}</span>
+  <span class="visually-hidden">({note})</span>
+</span>

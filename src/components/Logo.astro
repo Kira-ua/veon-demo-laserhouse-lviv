@@ -1,0 +1,10 @@
+---
+// The client's own logo file (handwritten red «Лазерхауз»), unchanged; links to the top of the page.
+import { Image } from "astro:assets";
+import logo from "../assets/img/logo-lazerhouse.png";
+interface Props { width?: number; class?: string; eager?: boolean; }
+const { width = 168, class: cls, eager = false } = Astro.props;
+---
+<a href="#top" class:list={["logo", cls]}>
+  <Image src={logo} alt="Лазерхауз — центр лазерної косметології, на початок сторінки" width={width} densities={[1, 2]} format="webp" loading={eager ? "eager" : "lazy"} decoding="async" />
+</a>

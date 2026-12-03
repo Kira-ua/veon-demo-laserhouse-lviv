@@ -1,0 +1,40 @@
+---
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { branches, hours, licence, phone, telegram, viber, partnership, socials, futureNote } from "../data/site";
+---
+<footer class="site-footer" data-rec="R-010">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <Logo width={150} />
+      <p class="site-footer__licence">{licence}</p>
+    </div>
+    <div class="site-footer__col site-footer__col--wide">
+      <p class="site-footer__label">Філії у Львові</p>
+      <ul>{branches.map((b) => <li>{b.street}</li>)}</ul>
+      <p class="site-footer__muted">{hours.text}, без перерв і вихідних</p>
+    </div>
+    <div class="site-footer__col">
+      <p class="site-footer__label">Запис</p>
+      <ul>
+        <li><a href={phone.href}>{phone.display}</a></li>
+        <li><a href={telegram.href} target="_blank" rel="noopener">Telegram-бот</a></li>
+        <li><a href={viber.href}>{viber.label}</a></li>
+      </ul>
+    </div>
+    <div class="site-footer__col" data-rec="R-033">
+      <p class="site-footer__label">Соцмережі</p>
+      <ul>{socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}</ul>
+    </div>
+    <div class="site-footer__col site-footer__col--wide">
+      <p class="site-footer__label">Співпраця</p>
+      <ul>
+        <li><a href={partnership.phone.href}>{partnership.phone.display}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container site-footer__bottom">
+    <p>Лазерхауз © 2008–2026</p>
+    <FutureLink note={futureNote} class="site-footer__future">Політика конфіденційності</FutureLink>
+  </div>
+</footer>

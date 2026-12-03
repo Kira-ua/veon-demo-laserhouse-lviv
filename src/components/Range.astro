@@ -1,0 +1,21 @@
+---
+// A measured range on a scale (concept «Шкала»): course 4–8 procedures, session 10–60 min, day 9–21 h, discount 40%.
+// The numbers are always written in visible text next to it; the drawing itself is decorative (aria-hidden).
+// `still` — no fill animation (used on the first screen, which never animates).
+interface Tick { at: number; label?: string; }
+interface Props { min: number; max: number; from: number; to: number; ticks: Tick[]; label?: string; tone?: "light" | "field"; class?: string; delay?: number; still?: boolean; }
+const { min, max, from, to, ticks, label, tone = "light", class: cls, delay = 0, still = false } = Astro.props;
+const pos = (v: number) => ((v - min) / (max - min)).toFixed(4);
+const edge = (v: number) => (v === min ? "range__tick--start" : v === max ? "range__tick--end" : "");
+---
+<div class:list={["range", `range--${tone}`, { "range--labelled": label }, cls]} data-reveal={still ? undefined : ""} style={`--a:${pos(from)};--b:${pos(to)};--reveal-delay:${delay}ms`}>
+  {label && <span class="range__label" aria-hidden="true">{label}</span>}
+  <div class="range__track" aria-hidden="true">
+    <span class="range__fill"></span>
+    {ticks.map((t) => (
+      <span class:list={["range__tick", edge(t.at), { "range__tick--major": t.label }]} style={`--t:${pos(t.at)}`}>
+        {t.label && <span class="range__tick-label">{t.label}</span>}
+      </span>
+    ))}
+  </div>
+</div>

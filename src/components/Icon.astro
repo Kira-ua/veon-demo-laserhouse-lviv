@@ -1,0 +1,17 @@
+---
+// Functional line icons, 1.5px stroke in the current text colour (concept 5: no 3D, no circles).
+type Name = "phone" | "telegram" | "viber" | "route" | "menu" | "close";
+interface Props { name: Name; size?: number; }
+const { name, size = 20 } = Astro.props;
+const paths: Record<Name, string[]> = {
+  phone: ["M6.5 3.5h3l1.6 4.4-2.2 1.4a11 11 0 0 0 5.8 5.8l1.4-2.2 4.4 1.6v3a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 4.5 5.6a2 2 0 0 1 2-2.1Z"],
+  telegram: ["M20.5 4 3.5 10.8l5.6 2.1 2.1 6.1 3.1-3.9 4.6 3.4L20.5 4Z", "M9.1 12.9 20.5 4"],
+  viber: ["M12 3.2c4.8 0 8 2.3 8 7.2s-3.2 7.2-8 7.2h-1.2l-3.3 3v-3.5C5.6 16.2 4 14 4 10.4 4 5.5 7.2 3.2 12 3.2Z", "M9.6 7.6c.2 2.9 2 4.7 4.8 5", "M12.6 6.6a3.4 3.4 0 0 1 2.9 2.9"],
+  route: ["M12 20.5s-6-5.4-6-10.3a6 6 0 0 1 12 0c0 4.9-6 10.3-6 10.3Z", "M12 12.2a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"],
+  menu: ["M4 7h16", "M4 12h16", "M4 17h16"],
+  close: ["M6 6l12 12", "M18 6 6 18"],
+};
+---
+<svg class="icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {paths[name].map((d) => <path d={d} />)}
+</svg>

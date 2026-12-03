@@ -1,0 +1,87 @@
+/* Hallmark · shape: field hero + scale rows · genre: modern-minimal · theme: custom · job: book · idea: "Лазер — це точність: кожна цифра центру стоїть на своїй шкалі — гривні за зону, процедури за курс, хвилини сеансу, години роботи" · vibe: "точна, яскрава, медична, чесна ціна"
+ * paper: #F7F2F2 · accent: #B8123A · display: Geologica · body: Onest · hero: червоне поле на всю ширину, H1 зліва на 9 колонок, рядок фактів, жовта кнопка дзвінка і два месенджери, справа знизу −40% на шкалі з датою акцій · nav: світла sticky-шапка, логотип клієнта, 6 пунктів, номер і кнопка «Записатися» · footer: paper з лінією, адреси, графік, запис, ліцензія, співпраця, соцмережі · imagery: none · signature: шкала цін — шість зон стоять на осі 0–2250 грн за своєю реальною ціною, той самий мовний хід у курсі та графіку
+ * axes: light/grotesk-heavy/chromatic-red · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: imagery (немає власних фото Львова), замість фото — типографіка на полі та шкали з реальних цифр клієнта */
+/* Hallmark · waive 71 · h3.zone__name and h3.step__title are row labels inside ruled lists (price scale, course steps) · each label sits on its own row line beside its data, not above a text block, so row padding is symmetric by design */
+/* Hallmark · answered F4 · signal is the filled primary only on the red field, field only on light paper; the two never share one view (concept 8.11) */
+/* Hallmark · F42 · footer: paper with a rule, brand + 4 columns (філії, запис, соцмережі, співпраця): the book anatomy ends with hours and addresses */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts) */
+:root {
+  /* Palette — concept 8.2 */
+  --color-field: #B8123A;
+  --color-brand: #F0365A;
+  --color-signal: #FFD000;
+  --color-ink: #22161A;
+  --color-muted: #665A5D;
+  --color-paper: #F7F2F2;
+  --color-paper-2: #EFE6E7;
+  --color-surface: #FFFBFB;
+  --color-rule: #E6DADB;
+
+  /* Roles used by the base stylesheet */
+  --color-bg: var(--color-paper);
+  --color-text: var(--color-ink);
+  --color-accent: var(--color-field);
+
+  /* Derived states (mixes of palette tokens only) */
+  --color-field-hover: color-mix(in oklab, var(--color-field) 82%, var(--color-ink));
+  --color-signal-hover: color-mix(in oklab, var(--color-signal) 78%, var(--color-surface));
+  --color-on-field-soft: color-mix(in oklab, var(--color-surface) 14%, transparent);
+  --color-on-field-line: color-mix(in oklab, var(--color-surface) 45%, transparent);
+  --color-brand-soft: color-mix(in oklab, var(--color-brand) 38%, var(--color-paper));
+  --color-row-hover: var(--color-paper-2);
+
+  /* Type — concept 8.3 */
+  --font-display: "Geologica", "Geologica Fallback", system-ui, sans-serif;
+  --font-body: "Onest", "Onest Fallback", system-ui, sans-serif;
+  --fs-body: 1.0625rem;          /* 17px */
+  --fs-small: 1rem;              /* 16px: captions and ledes never below 16 */
+  --fs-ui: 1rem;                 /* 16px */
+  --fs-h3: clamp(1.375rem, 1rem + 1vw, 1.75rem);
+  --fs-h2: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+  --fs-h1: clamp(2.5rem, 1.2rem + 5vw, 5.5rem);
+  --fs-poster: clamp(4.5rem, 1rem + 9vw, 10rem);
+  --fs-phone: clamp(1.75rem, 0.2rem + 8.6vw, 7.5rem);
+  --lh-tight: 1.02;
+  --lh-head: 1.08;
+  --lh-body: 1.6;
+
+  /* Space — 4/8 scale */
+  --space-0: 0.25rem;  /* 4 */
+  --space-1: 0.5rem;   /* 8 */
+  --space-2: 0.75rem;  /* 12 */
+  --space-3: 1rem;     /* 16 */
+  --space-4: 1.5rem;   /* 24 */
+  --space-5: 2.5rem;   /* 40 */
+  --space-6: 4rem;     /* 64 */
+  --space-7: 6rem;     /* 96 */
+  --space-8: 9rem;     /* 144 */
+  --section-l: clamp(5rem, 3rem + 6vw, 9rem);
+  --section-m: clamp(4rem, 2.6rem + 4.6vw, 7.5rem);
+
+  /* Layout */
+  --space: clamp(20px, 5vw, 96px);
+  --container: 1360px;
+  --gap: 16px;
+  --header-h: 64px;
+  --bar-h: 76px;
+  --radius: 6px;
+  --rule: 1px solid var(--color-rule);
+  --tap: 48px;
+
+  /* Motion — concept 8.7 */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 800ms;
+  --dur-fill: 600ms;
+  --dur-ui: 150ms;
+  --dur-hl: 180ms;
+  --dur-bar: 250ms;
+}
+
+@media (min-width: 768px) {
+  :root { --gap: 24px; }
+}
+
+@media (min-width: 1180px) {
+  :root { --header-h: 76px; }
+}

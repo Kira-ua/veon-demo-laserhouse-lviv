@@ -1,0 +1,244 @@
+---
+// Homepage of the Lviv centre: design/concept.md (sections: hero, prices, branches, process, why, directions, contact).
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Icon from "../components/Icon.astro";
+import Range from "../components/Range.astro";
+import Photo from "../components/Photo.astro";
+import { phone, telegram, viber, branches, mapHref, zones, scaleMax, offers, directions, hours, futureNote, uah } from "../data/site";
+
+const title = "Лазерна епіляція у Львові — Лазерхауз, 3 адреси, щодня 9–21";
+const description = "Лазерна епіляція на Lumenis LightSheer у Львові: Під Дубом, 26а; Угорська, 12е; В. Великого, 61. Ціни зон, −40% новим пацієнтам. Запис (093) 177-1643.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": branches.map((b) => ({
+    "@type": "MedicalClinic",
+    name: "Лазерхауз",
+    telephone: "+380931771643",
+    openingHours: "Mo-Su 09:00-21:00",
+    address: { "@type": "PostalAddress", streetAddress: b.street, addressLocality: "Львів", addressCountry: "UA" },
+  })),
+};
+
+const axis = [0, 500, 1000, 1500, 2000];
+const grid = Array.from({ length: 10 }, (_, i) => i * 250);
+const ratio = (n: number) => (n / scaleMax).toFixed(4);
+---
+<Base lang="uk" title={title} description={description}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+
+  <!-- 1. Hero: one thought, one main action, the offer with its date -->
+  <Section id="hero" rec="R-001" class="hero on-field" labelledby="hero-title">
+    <div class="container hero__grid">
+      <h1 id="hero-title" class="hero__title">Лазерна епіляція у&nbsp;Львові&nbsp;— центр Лазерхауз</h1>
+      <p class="hero__lede">Діодний лазер Lumenis LightSheer. Ліцензія МОЗ України АЕ&nbsp;#459488. Щодня з&nbsp;9:00 до&nbsp;21:00.</p>
+      <div class="hero__actions">
+        <a class="btn btn--signal btn--wide" href={phone.href}><Icon name="phone" />Подзвонити</a>
+        <a class="btn btn--on-field" href={telegram.href} target="_blank" rel="noopener"><Icon name="telegram" />{telegram.label}</a>
+        <a class="btn btn--on-field" href={viber.href}><Icon name="viber" />{viber.label}</a>
+      </div>
+      <a class="hero__branches" href="#branches">3 адреси у Львові</a>
+      <div class="hero__offer">
+        <div class="offer">
+          <span class="offer__num">−40%</span>
+          <span class="offer__text">на лазерну епіляцію новим пацієнтам</span>
+        </div>
+        <Range class="offer__scale" tone="field" still min={0} max={100} from={0} to={40}
+          ticks={[{ at: 0 }, { at: 10 }, { at: 20 }, { at: 30 }, { at: 40 }, { at: 50 }, { at: 60 }, { at: 70 }, { at: 80 }, { at: 90 }, { at: 100 }]} />
+        <div class="offer__date">Акції діють до 31.12.2026</div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 2. Prices on the scale + promotions -->
+  <Section id="prices" rec="R-002,R-005" class="prices" labelledby="prices-title">
+    <div class="container">
+      <div class="block-head block-head--stack">
+        <h2 id="prices-title" class="h2">Ціна кожної зони — на&nbsp;шкалі</h2>
+        <p class="block-head__lede">Шість популярних зон лазерної епіляції для жінок, у&nbsp;гривнях: вартість і&nbsp;VIP-ціна. Консультація безкоштовна.</p>
+      </div>
+
+      <div class="chart" data-reveal>
+        <ul class="zones">
+          {zones.map((z, i) => (
+            <li class:list={["zone", { "zone--flip": z.price / scaleMax > 0.7 }]} style={`--p:${ratio(z.price)};--v:${ratio(z.vip)};--i:${i}`}>
+              <h3 class="zone__name">{z.name}</h3>
+              <p class="zone__price">
+                <span class="zone__base tnum">{uah(z.price)}&nbsp;грн</span>
+                <span class="zone__vip tnum">VIP {uah(z.vip)}&nbsp;грн</span>
+              </p>
+              <div class="zone__track" aria-hidden="true">
+                <span class="zone__bars"><span class="zone__bar"></span><span class="zone__barvip"></span></span>
+                <span class="zone__carrier"><span class="zone__dot"></span><span class="zone__seg"></span></span>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div class="chart__lines" aria-hidden="true">
+          {grid.map((g) => <span class="chart__line" style={`--t:${ratio(g)}`}></span>)}
+        </div>
+        <div class="chart__axis" aria-hidden="true">
+          {axis.map((a, i) => <span class:list={["chart__tick tnum", { "chart__tick--start": i === 0 }]} style={`--t:${ratio(a)}`}>{a < 1000 ? String(a) : `${String(a / 1000).replace(".", ",")} тис.`}{i === axis.length - 1 ? " грн" : ""}</span>)}
+        </div>
+      </div>
+
+      <div class="prices__cta">
+        <a class="btn btn--field" href={phone.href}><Icon name="phone" />Записатися на консультацію</a>
+        <p class="prices__hint">Точну вартість зі&nbsp;знижкою назве адміністратор.</p>
+        <FutureLink note={futureNote} class="text-future">Повний прайс</FutureLink>
+      </div>
+
+      <div class="deals" id="aktsii">
+        <div class="deals__head">
+          <h3 class="h3">Умови акцій</h3>
+          <p class="deals__note">Акції діють з&nbsp;01.12.2026 по&nbsp;31.12.2026 і&nbsp;не&nbsp;сумуються. Точну вартість зі&nbsp;знижкою назве адміністратор.</p>
+        </div>
+        <dl class="deals__list">
+          {offers.map((o) => (
+            <div class="deal">
+              <dt class="deal__value tnum" set:html={o.value} />
+              <dd class="deal__text">{o.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 3. Three addresses, one day scale -->
+  <Section id="branches" rec="R-003" class="branches" labelledby="branches-title">
+    <div class="container branches__grid">
+      <div class="branches__main">
+      <div class="branches__head">
+        <h2 id="branches-title" class="h2">Три адреси у&nbsp;Львові</h2>
+        <div class="branches__day">
+          <p class="branches__hours"><strong>{hours.text}</strong>, {hours.long}</p>
+          <Range min={0} max={24} from={hours.from} to={hours.to}
+            ticks={[{ at: 0, label: "0" }, { at: 3 }, { at: 6 }, { at: 9, label: "9:00" }, { at: 12 }, { at: 15 }, { at: 18 }, { at: 21, label: "21:00" }, { at: 24 }]} />
+        </div>
+      </div>
+      <ul class="branch-list">
+        {branches.map((b) => (
+          <li class="branch">
+            <h3 class="branch__street">{b.street}</h3>
+            <div class="branch__actions">
+              <a class="btn btn--ghost" href={mapHref(b.street)} target="_blank" rel="noopener"><Icon name="route" />Маршрут<span class="visually-hidden">: {b.street} на мапі</span></a>
+              <a class="btn btn--ghost" href={phone.href}><Icon name="phone" />Подзвонити</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+      </div>
+      <Photo name="lviv-vhid" class="branches__photo" alt="Вхід до центру Лазерхауз у Львові: вітрина з напрямами та номер запису (093) 177-1643" sizes="(min-width: 1024px) 36vw, 100vw" />
+    </div>
+  </Section>
+
+  <!-- 4. Course: consultation → session → course -->
+  <Section id="process" rec="R-002" class="process" labelledby="process-title">
+    <div class="container">
+      <div class="block-head">
+        <h2 id="process-title" class="h2">Курс: від консультації до&nbsp;результату</h2>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <h3 class="step__title">Консультація</h3>
+          <div class="step__body">
+            <p>Безкоштовна. Записатися можна телефоном, у&nbsp;Telegram або Viber.</p>
+          </div>
+        </li>
+        <li class="step">
+          <h3 class="step__title">Сеанс</h3>
+          <div class="step__body">
+            <p>Триває від&nbsp;10 до&nbsp;60&nbsp;хвилин. Відчувається незначне поколювання; за&nbsp;потреби — знеболення спреєм або кремом.</p>
+            <Range min={0} max={60} from={10} to={60}
+              ticks={[{ at: 0, label: "0" }, { at: 10, label: "10" }, { at: 20 }, { at: 30, label: "30" }, { at: 40 }, { at: 50 }, { at: 60, label: "60 хв" }]} />
+          </div>
+        </li>
+        <li class="step">
+          <h3 class="step__title">Курс процедур</h3>
+          <div class="step__body">
+            <p>Жінкам у&nbsp;середньому потрібно 4–8 процедур (крім гормонозалежних зон), чоловікам — 8–10.</p>
+            <div class="step__ranges">
+              <Range label="Жінки" min={1} max={10} from={4} to={8}
+                ticks={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => ({ at: n, label: n === 1 || n === 4 || n === 8 || n === 10 ? String(n) : undefined }))} />
+              <Range label="Чоловіки" min={1} max={10} from={8} to={10} delay={120}
+                ticks={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => ({ at: n, label: n === 1 || n === 8 || n === 10 ? String(n) : undefined }))} />
+            </div>
+          </div>
+        </li>
+      </ol>
+      <div class="process__cta">
+        <a class="btn btn--field" href={telegram.href} target="_blank" rel="noopener"><Icon name="telegram" />Консультація в&nbsp;Telegram</a>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 5. Licence and equipment: checkable facts only -->
+  <Section id="why" class="why" labelledby="why-title">
+    <div class="container why__grid">
+      <div class="why__head">
+        <h2 id="why-title" class="h2">Ліцензія МОЗ АЕ&nbsp;#459488</h2>
+        <p class="why__lede">Ліцензія Міністерства охорони здоров'я України.</p>
+      </div>
+      <p class="why__date"><span class="why__date-pre">від</span> <span class="tnum">4.09.2014</span></p>
+      <dl class="facts">
+        <div class="fact">
+          <dt class="fact__title">Lumenis LightSheer</dt>
+          <dd>Діодний лазер. На&nbsp;ньому працює фірмова програма лазерної епіляції мережі.</dd>
+        </div>
+        <div class="fact">
+          <dt class="fact__title">NANO-епіляція</dt>
+          <dd>Для світлого й&nbsp;сивого волосся.</dd>
+        </div>
+        <div class="fact">
+          <dt class="fact__title">З&nbsp;2008 року</dt>
+          <dd>Лазерхауз — мережа центрів лазерної епіляції та&nbsp;косметології в&nbsp;Україні.</dd>
+        </div>
+      </dl>
+      <Photo name="lviv-recepciya" class="why__photo" alt="Рецепція центру Лазерхауз у Львові з логотипом мережі" sizes="(min-width: 1024px) 30vw, 100vw" />
+    </div>
+  </Section>
+
+  <!-- 6. Other directions: an index of future pages, one active action next to it -->
+  <Section id="directions" class="directions" labelledby="directions-title">
+    <div class="container directions__grid">
+      <div class="directions__head">
+        <h2 id="directions-title" class="h2">Інші напрями центру</h2>
+        <p class="directions__lede">Про процедури й&nbsp;ціни цих напрямів розповість адміністратор.</p>
+        <a class="btn btn--field" href={telegram.href} target="_blank" rel="noopener"><Icon name="telegram" />Запитати адміністратора</a>
+        <Photo name="lviv-kabinet" widths={[480, 800]} class="directions__photo" alt="Процедурний кабінет центру Лазерхауз у Львові" sizes="(min-width: 1024px) 28vw, 100vw" />
+      </div>
+      <ul class="index">
+        {directions.map((d) => (
+          <li class="index__row">
+            <FutureLink note={futureNote} class="index__name">{d.name}</FutureLink>
+            {d.detail && <p class="index__detail">{d.detail}</p>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Section>
+
+  <!-- 7. Booking: the number on a poster scale -->
+  <Section id="contact" class="contact on-field" labelledby="contact-title">
+    <div class="container contact__grid">
+      <h2 id="contact-title" class="contact__title">Запис</h2>
+      <a class="contact__phone" href={phone.href}>{phone.display}</a>
+      <p class="contact__text">{hours.text}, без перерв і&nbsp;вихідних. Консультація безкоштовна.</p>
+      <div class="contact__actions">
+        <a class="btn btn--on-field" href={telegram.href} target="_blank" rel="noopener"><Icon name="telegram" />{telegram.label}</a>
+        <a class="btn btn--on-field" href={viber.href}><Icon name="viber" />{viber.label}</a>
+        <FutureLink note="Онлайн-запис з'явиться в повній версії сайту" class="contact__future">Онлайн-запис</FutureLink>
+      </div>
+    </div>
+  </Section>
+
+  <Footer slot="footer" />
+  <MobileBar slot="footer" />
+</Base>

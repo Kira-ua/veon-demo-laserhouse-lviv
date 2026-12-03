@@ -1,0 +1,10 @@
+---
+// One fixed action bar on phones (R-006): call + Telegram + Viber. Appears after the first screen; page bottom padding = bar height.
+import Icon from "./Icon.astro";
+import { phone, telegram, viber } from "../data/site";
+---
+<div class="mobile-bar" data-rec="R-006" data-mobile-bar>
+  <a class="btn btn--field mobile-bar__call" href={phone.href}><Icon name="phone" />Подзвонити</a>
+  <a class="btn btn--ghost mobile-bar__msg" href={telegram.href} target="_blank" rel="noopener"><Icon name="telegram" />{telegram.label}</a>
+  <a class="btn btn--ghost mobile-bar__msg" href={viber.href}><Icon name="viber" />{viber.label}</a>
+</div>

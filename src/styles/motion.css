@@ -1,0 +1,32 @@
+/* Motion (design/concept.md 8.7): transform and opacity only; hidden states exist only under .js;
+   the first screen never animates; prefers-reduced-motion keeps everything in its final place. */
+
+/* 1. Price marks take their places along the axis (desktop: translateX from 0; phone: bars grow with scaleX). */
+.zone__bars { transition: transform var(--dur-fill) var(--ease-out) calc(var(--i) * 60ms), opacity var(--dur-hl) ease; }
+.js .chart:not(.is-visible) .zone__bars { transform: scaleX(0); }
+
+@media (min-width: 768px) {
+  .zone__carrier { transition: transform var(--dur) var(--ease-out) calc(var(--i) * 60ms), opacity var(--dur-hl) ease; }
+  .js .chart:not(.is-visible) .zone__carrier { transform: translateX(0); }
+}
+
+/* 3. Ranges fill: course, session, day (not the first screen: those ranges carry no data-reveal). */
+.range[data-reveal] .range__fill { transition: transform 450ms var(--ease-out) var(--reveal-delay); }
+.js .range[data-reveal]:not(.is-visible) .range__fill { transform: scaleX(0); }
+@media (min-width: 768px) {
+  .range[data-reveal] .range__fill { transition-duration: var(--dur-fill); }
+}
+
+/* 5. Phone bar slides in after the first screen. */
+.mobile-bar { transition: transform var(--dur-bar) var(--ease-out); }
+.js .mobile-bar.is-ready:not(.is-shown) { transform: translateY(110%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .chart:not(.is-visible) .zone__bars,
+  .js .range[data-reveal]:not(.is-visible) .range__fill { transform: none; }
+  .btn:active { transform: none; }
+  .zone:hover .zone__dot, .zone.is-active .zone__dot { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 768px) {
+  .js .chart:not(.is-visible) .zone__carrier { transform: translateX(calc(var(--p) * 100%)); }
+}

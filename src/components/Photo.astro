@@ -1,0 +1,10 @@
+---
+// A real photo of the client's Lviv centre (public/img, WebP 480/800/1200, 4:5). Relative paths: works from disk and under any --base.
+interface Props { name: string; alt: string; widths?: number[]; sizes: string; class?: string; }
+const { name, alt, widths = [480, 800, 1200], sizes, class: cls } = Astro.props;
+const srcset = widths.map((w) => `img/${name}-${w}.webp ${w}w`).join(", ");
+const fallback = `img/${name}-${widths[Math.min(1, widths.length - 1)]}.webp`;
+---
+<figure class:list={["photo", cls]}>
+  <img src={fallback} srcset={srcset} sizes={sizes} alt={alt} width="800" height="1000" loading="lazy" decoding="async" />
+</figure>
